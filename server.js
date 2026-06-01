@@ -3,11 +3,15 @@ const cors = require('cors');
 const Datastore = require('nedb-promises');
 const { v4: uuidv4 } = require('uuid');
 const path = require('path');
+const dotenv = require('dotenv')
 
+dotenv.config()
 const app = express();
-const PORT = 3001;
+const PORT =process.env.PORT || 3001;
 
-app.use(cors());
+app.use(cors( {
+  origin: "*"
+}));
 app.use(express.json());
 
 // Databases
